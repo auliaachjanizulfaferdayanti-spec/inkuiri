@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repositori Hasil Belajar Kelas X</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <img class="logo" src="gambar/logo.jpeg" alt="Logo PPLG">
+    <div>
+      <h1>Web Repositori Hasil Belajar Kelas X</h1>
+      <p>Integrasi Materi Pengelolaan Sampah</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h2>Upload Hasil Belajar</h2>
+      <form class="form-card">
+        <div class="field">
+          <label for="nama">Nama Murid:</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="field">
+          <label for="kelas">Kelas:</label>
+          <input type="text" id="kelas" placeholder="Contoh: X PPLG 1">
+        </div>
+        <div class="field">
+          <label for="mapel">Mata Pelajaran:</label>
+          <select id="mapel">
+            <option value="">-- Pilih Mata Pelajaran --</option>
+            <option>PIPAS</option>
+            <option>Sejarah</option>
+            <option>PABP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="judul">Judul Tugas / Ringkasan Materi:</label>
+          <input type="text" id="judul" placeholder="Judul tugas terkait pengelolaan sampah">
+        </div>
+        <div class="field">
+          <label for="catatan">Hasil Pemahaman / Catatan Belajar:</label>
+          <textarea id="catatan" placeholder="Tuliskan pemahaman kamu tentang materi ini..."></textarea>
+        </div>
+        <div class="field">
+          <label for="berkas">Unggah Berkas/Foto Hasil Karya:</label>
+          <input type="file" id="berkas">
+        </div>
+        <button type="submit">Simpan &amp; Display Karya</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Daftar Hasil Belajar Siswa</h2>
+      <ul class="list">
+        <li class="item">
+          <span class="tag pipas">PIPAS</span>
+          <h3>Analisis Dampak Sampah Plastik terhadap Lingkungan</h3>
+          <p class="meta">Oleh: <b>Galeon vieranda</b> | Kelas: X PPLG 1</p>
+          <p>Pengelolaan sampah daur ulang dapat mengurangi limbah di TPS sebesar 30%. Sampah anorganik seperti botol bekas diolah menjadi kerajinan tangan.</p>
+        </li>
+        <li class="item">
+          <span class="tag sejarah">Sejarah</span>
+          <h3>Sejarah Penanganan Sampah dari Masa ke Masa di Indonesia</h3>
+          <p class="meta">Oleh: <b>Galeon vieranda</b> | Kelas: X PPLG 2</p>
+          <p>Studi mengenai bagaimana masyarakat zaman dahulu memanfaatkan sampah organik sebagai pupuk alami sebelum maraknya penggunaan kantong plastik.</p>
+        </li>
+        <li class="item">
+          <span class="tag pabp">PABP</span>
+          <h3>Tinjauan Etika dan Kebersihan Lingkungan dalam Pandangan Agama</h3>
+          <p class="meta">Oleh: <b>Galeon vieranda</b> | Kelas: X PPLG 1</p>
+          <p>Kebersihan sebagian dari iman. Mengelola sampah rumah tangga dengan baik adalah bentuk tanggung jawab moral terhadap sesama manusia dan alam.</p>
+        </li>
+      </ul>
+    </section>
+    
+  </script>
+
+  <section class="banner">
+    <h1>Papan Ranking PPLG</h1>
+    <p>Cari nama, urutkan skor, dan tambah siswa baru.</p>
+  </section>
+
+  <main class="kotak">
+
+    <div class="alat">
+      <input type="text" id="cari" placeholder="Cari nama siswa...">
+      <button id="tombolUrut">Urutan: Tertinggi</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="kolom-rank">Rank</th>
+          <th>Nama dan skor</th>
+          <th class="kolom-skor">Skor</th>
+        </tr>
+      </thead>
+      <tbody id="isiTabel"></tbody>
+    </table>
+
+    <div class="tambah">
+      <input type="text" id="inputNama" placeholder="Nama siswa">
+      <input type="number" id="inputSkor" placeholder="Skor" min="0" max="100">
+      <button id="tombolTambah">Tambah</button>
+    </div>
+
+  </main>
+
+  <script>
+    let siswa = [
+      { nama: "Aisyah", skor: 92 },
+      { nama: "Budi",   skor: 85 },
+      { nama: "Citra",  skor: 97 },
+      { nama: "Dimas",  skor: 78 },
+      { nama: "Eka",    skor: 88 },
+      { nama: "Fajar",  skor: 71 }
+    ];
+
+    let urutTertinggi = true;   // true = besar ke kecil
+
+    const isiTabel = document.getElementById("isiTabel");
+
+    function tampilkan() {
+      // Rank dihitung dari skor tertinggi
+      const peringkat = [...siswa].sort((a, b) => b.skor - a.skor);
+
+      // Filter pencarian
+      const kata = document.getElementById("cari").value.toLowerCase();
+      let hasil = peringkat.filter(s => s.nama.toLowerCase().includes(kata));
+
+      // Urutan tampil
+      if (!urutTertinggi) hasil.reverse();
+
+      isiTabel.innerHTML = "";
+
+      if (hasil.length === 0) {
+        isiTabel.innerHTML = '<tr><td colspan="3" class="kosong">Tidak ada siswa yang cocok.</td></tr>';
+        return;
+      }
+
+      hasil.forEach(function (s) {
+        const rank = peringkat.indexOf(s) + 1;
+        let kelas = "";
+        if (rank === 1) kelas = "emas";
+        else if (rank === 2) kelas = "perak";
+        else if (rank === 3) kelas = "perunggu";
+
+        isiTabel.innerHTML +=
+          '<tr class="' + kelas + '">' +
+            '<td><span class="medali">' + rank + '</span></td>' +
+            '<td>' + s.nama +
+              '<div class="batang"><div style="width:' + s.skor + '%"></div></div>' +
+            '</td>' +
+            '<td class="skor">' + s.skor +
+              '<button class="hapus" title="Hapus" onclick="hapus(\'' + s.nama + '\')">x</button>' +
+            '</td>' +
+          '</tr>';
+      });
+    }
+
+    function hapus(nama) {
+      siswa = siswa.filter(s => s.nama !== nama);
+      tampilkan();
+    }
+
+    document.getElementById("cari").addEventListener("input", tampilkan);
+
+    document.getElementById("tombolUrut").addEventListener("click", function () {
+      urutTertinggi = !urutTertinggi;
+      this.textContent = urutTertinggi ? "Urutan: Tertinggi" : "Urutan: Terendah";
+      tampilkan();
+    });
+
+    document.getElementById("tombolTambah").addEventListener("click", function () {
+      const nama = document.getElementById("inputNama").value.trim();
+      const skor = parseInt(document.getElementById("inputSkor").value);
+
+      if (nama === "" || isNaN(skor) || skor < 0 || skor > 100) {
+        alert("Isi nama dan skor (0-100) dulu.");
+        return;
+      }
+
+      siswa.push({ nama: nama, skor: skor });
+      document.getElementById("inputNama").value = "";
+      document.getElementById("inputSkor").value = "";
+      tampilkan();
+    });
+
+    tampilkan();
+  </script>
+</body>
+</html>
